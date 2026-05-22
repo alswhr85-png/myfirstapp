@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>국어교사 오선님</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+      color: white;
+      background: linear-gradient(135deg, #2b1055, #6a11cb, #b721ff);
+    }
+
+    .snow {
+      position: fixed;
+      top: -10px;
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) translateX(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) translateX(40px);
+        opacity: 0.2;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.16), transparent 55%);
+    }
+
+    .card {
+      padding: 48px 56px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(14px);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+
+    p {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      line-height: 1.7;
+      opacity: 0.92;
+      margin-bottom: 28px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.95rem;
+    }
+
+    .music-button {
+      margin-top: 28px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: white;
+      color: #5b21b6;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .music-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+    }
+
+    footer {
+      position: fixed;
+      bottom: 18px;
+      width: 100%;
+      text-align: center;
+      z-index: 2;
+      font-size: 0.85rem;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>국어교사 오선님</h1>
+      <p>
+        문학과 언어, 수업과 배움을 연결하는<br />
+        국어교사 오선님의 개인 소개 페이지입니다.
+      </p>
+      <span class="tag">Korean Language Teacher · Literature · Class Design</span>
+      <br />
+      <button class="music-button" onclick="playMusic()">음악 재생</button>
+    </section>
+  </main>
+
+  <footer>© 국어교사 오선님</footer>
+
+  <audio id="bgm" src="bg.mp3" loop></audio>
+
+  <script>
+    // 흰 눈 생성
+    const snowCount = 90;
+
+    for (let i = 0; i < snowCount; i++) {
+      const snow = document.createElement("div");
+      snow.className = "snow";
+      snow.style.left = Math.random() * 100 + "vw";
+      snow.style.width = Math.random() * 6 + 4 + "px";
+      snow.style.height = snow.style.width;
+      snow.style.animationDuration = Math.random() * 6 + 6 + "s";
+      snow.style.animationDelay = Math.random() * 8 + "s";
+      snow.style.opacity = Math.random() * 0.7 + 0.3;
+      document.body.appendChild(snow);
+    }
+
+    // 브라우저 정책상 음악은 사용자가 버튼을 눌러야 재생됩니다.
+    function playMusic() {
+      const bgm = document.getElementById("bgm");
+      bgm.volume = 0.45;
+      bgm.play();
+    }
+  </script>
+</body>
+</html>
